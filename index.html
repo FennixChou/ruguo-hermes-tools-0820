@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hermes 生態 GitHub 工具評估：21 項深讀 × 如菓適用建議（2026-08）</title>
+<style>
+:root{
+  --bg:#F2ECDF; --surface:#FCFAF4; --surface-2:#F7F1E6;
+  --ink:#22271F; --muted:#62665A; --line:#E4DCCB;
+  --primary:#34573B; --primary-strong:#274430;
+  --primary-soft:rgba(52,87,59,.10); --primary-line:rgba(52,87,59,.30);
+  --clay:#8F6234; --warn:#96611B; --danger:#AF4636;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15170F; --surface:#1E2016; --surface-2:#24271B;
+    --ink:#ECE9DE; --muted:#9D9B88; --line:#2F3123;
+    --primary:#9BC084; --primary-strong:#B4D49E;
+    --primary-soft:rgba(155,192,132,.14); --primary-line:rgba(155,192,132,.38);
+    --clay:#CB9C6E; --warn:#E0AC5B; --danger:#E0806F;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15170F; --surface:#1E2016; --surface-2:#24271B;
+  --ink:#ECE9DE; --muted:#9D9B88; --line:#2F3123;
+  --primary:#9BC084; --primary-strong:#B4D49E;
+  --primary-soft:rgba(155,192,132,.14); --primary-line:rgba(155,192,132,.38);
+  --clay:#CB9C6E; --warn:#E0AC5B; --danger:#E0806F;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI","Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;
+  font-size:16px; line-height:1.75; -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:860px; margin:0 auto; padding:44px 22px 64px}
+h1{font-size:1.55rem; font-weight:600; line-height:1.45; margin:0 0 10px}
+h2{font-size:1.15rem; font-weight:600; margin:44px 0 12px; padding-left:11px; border-left:3px solid var(--primary)}
+h3{font-size:1rem; font-weight:600; margin:0 0 6px}
+p{margin:0 0 12px}
+a{color:var(--primary); text-decoration:none; border-bottom:1px solid var(--primary-line); word-break:break-all}
+a:hover{color:var(--primary-strong); border-bottom-color:var(--primary)}
+.sub{color:var(--muted); font-size:.88rem; margin:0}
+.meta{color:var(--muted); font-size:.88rem; margin:6px 0 0}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin:0 0 14px}
+.card > :first-child{margin-top:0}
+.card > :last-child{margin-bottom:0}
+.card-2{background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin:0 0 14px}
+.card-2 > :first-child{margin-top:0}
+.card-2 > :last-child{margin-bottom:0}
+.lead{background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--primary); border-radius:10px; padding:18px 20px; margin:0 0 16px}
+.lead > :first-child{margin-top:0}
+.lead > :last-child{margin-bottom:0}
+.pill{display:inline-block; font-size:.76rem; letter-spacing:.05em; padding:2px 10px; border-radius:999px;
+  background:var(--primary-soft); color:var(--primary); border:1px solid var(--primary-line); vertical-align:middle}
+.pill-warn{background:transparent; color:var(--warn); border-color:var(--warn)}
+.kv{margin:10px 0 0}
+.kv dl{display:grid; grid-template-columns:100px 1fr; gap:6px 14px; margin:0}
+.kv dt{color:var(--muted); font-size:.76rem; letter-spacing:.05em; padding-top:5px}
+.kv dd{margin:0; font-size:.95rem}
+.tbl-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:var(--surface); margin:0 0 14px}
+table{border-collapse:collapse; width:100%; min-width:760px; font-size:.92rem}
+thead th{background:var(--surface-2); color:var(--muted); font-size:.76rem; letter-spacing:.05em;
+  font-weight:600; text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); white-space:nowrap}
+tbody td{padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+td.num, th.num{font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap}
+td.nowrap{white-space:nowrap}
+ol,ul{margin:0 0 12px; padding-left:1.35em}
+li{margin:0 0 5px}
+.note{color:var(--muted); font-size:.88rem}
+.tag-now{color:var(--primary); font-weight:600}
+.tag-try{color:var(--clay); font-weight:600}
+.tag-skip{color:var(--muted)}
+footer{margin-top:48px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:.88rem}
+@media (max-width:640px){
+  .wrap{padding:32px 16px 48px}
+  h1{font-size:1.3rem}
+  .kv dl{grid-template-columns:1fr; gap:2px}
+  .kv dt{padding-top:8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Hermes 生態 GitHub 工具評估：21 項深讀 × 如菓適用建議（2026-08）</h1>
+  <p class="sub">從 awesome 清單 115 項篩到 21 項逐一深讀，再經對抗式把關複核，回答一個問題：哪些現在就該接進如菓的三隻 bot，哪些不該碰。</p>
+  <p class="meta">資料截止 2026-08-20 ｜ 評估對象：Hermes Agent 生態的 GitHub 專案與技能包</p>
+</header>
+
+<h2>一、結論先行</h2>
+
+<div class="lead">
+  <p><strong>21 項深讀，只有 1 項建議現在就採用、3 項列入試用觀察、17 項不建議接入。</strong>本批工具的共同問題不是品質差，而是「與如菓現況不對題」——多數是給團隊管理一群寫程式的 agent 用的重型編排或控制面板，而如菓 Hermes 側只有三隻定位單純的 bot（群訊摘要、法規唯讀問答、行事曆管家），功能嚴重過剩，且與另一套工具鏈既有的多 agent 編排、研究套件、雲端硬碟工具高度重複。</p>
+</div>
+
+<h3>現在就採用（1 項）</h3>
+<div class="card">
+  <p><span class="tag-now">agentskills.io Skills Hub</span>——它是 SKILL.md 開放格式的規格文件站（不是技能市集）。價值在於白紙黑字確認 Hermes 與 Claude Code 吃同一份技能規格，讓現有那套共用技能包可以放心跨到 Hermes 側，不必分兩套維護。零安裝、零風險、讀完就能拍板技能包架構——本批唯一「今天做、今天有價值、風險可控」的項目。</p>
+</div>
+
+<h3>試用觀察（3 項）</h3>
+<div class="card">
+  <ul>
+    <li><span class="tag-try">hermes-webui</span>——手機或瀏覽器直接跟 Hermes 對話的介面殼，補上目前只能靠通訊軟體群組互動的缺口。社群驗證是全批最扎實的（17,534★、約 215 位貢獻者、MIT），但密碼驗證預設關閉，一旦為了手機存取對外開放就等於裸奔，且版本一天多發、680 個未結議題，先在本機試、別掛生產。</li>
+    <li><span class="tag-try">plasma-wiki</span>——本機 Markdown 知識庫命令列工具，能自動維護索引與交叉連結，理論上可省下知識庫目錄的手動維護工。工程成熟度高，但單人維護、實質開發停在 7 月底，且完全沒有 Hermes 安裝路徑，接進去要 100% 自己寫。</li>
+    <li><span class="tag-try">hermes-web-search-plus</span>——多供應商網頁搜尋外掛，若之後要讓法規問答 bot 補外部函釋與新聞可用。維護者對各家搜尋供應商的隱私條款揭露是全批最誠實的；但查詢字串會送第三方，走免金鑰的本機路線要另裝一個獨立元件，成本要算進去。</li>
+  </ul>
+</div>
+
+<h3>其餘 17 項不採用的一句總結</h3>
+<div class="card">
+  <p>不是不好，是不對題：重型多 agent 編排與戰情室（oh-my-hermes、PolyBrain、hermes-dynamic-workflows、hermes-workspace、mission-control、babysitter）功能過剩且與既有工具鏈重複；工具型外掛（雲端硬碟索引、事件閘道、用量儀表板）與現有工具重疊或需依賴第三方雲端；研究與技能維護類技能包（deep-research、skill-maintainer）在既有工具鏈已有更成熟的版本；官方技能目錄站尚未上線可用；hermes-skill-factory 有明顯的灌星特徵；SkillClaw 則會改寫現行設定檔並攔截所有對話內容，與資料安全底線直接牴觸。</p>
+</div>
+
+<h2>二、方法</h2>
+<div class="card">
+  <p>從 Hermes 生態的 awesome 匯整清單共 <strong>115 項</strong>候選出發，先以「與如菓三隻 bot 的使用型態是否對題」粗篩，取 <strong>21 項</strong>進入深讀：逐一調閱倉庫說明文件、安裝方式、授權、星數與最後更新時間，產出評估卡。深讀完成後，再由獨立的把關角色以對抗立場複核，專找「卡片說得太好聽」的地方。</p>
+
+  <h3 style="margin-top:20px">把關摘要</h3>
+  <p class="note">以下為把關者的複核重點。</p>
+  <p><strong>抽驗範圍</strong>：21 張卡無一評為「現在就裝」，故改為抽驗全部 7 張「試用」＋高星「不採用」共 14 個倉庫，逐一以官方 API 核對，其中 10 個做到 commit 級與說明文件級深查。結果：21 個倉庫全部真實存在、無一封存，星數與最後推送時間大致準確——但<strong>活躍度與風險兩欄有系統性樂觀偏差</strong>。</p>
+  <p><strong>假活躍抓到 2 例</strong>：</p>
+  <ol>
+    <li><strong>youtube-skills</strong>：卡片用倉庫的「最後推送」時間（8/18）當成「2 天前更新」，實際預設分支最後一筆 commit 是 8/11（9 天前）。推送時間不等於程式活躍度。</li>
+    <li><strong>hermes-skill-factory</strong>：526★ 的倉庫全域只有 1 個 commit，建立時間與最後推送同一天、相差 45 分鐘，且提交者帳號並非倉庫擁有者。這是灌星特徵，而非「hackathon 沒收尾」；不採用的判定成立，且應更堅決。</li>
+  </ol>
+  <p><strong>把關另補正三處</strong>：PolyBrain 授權為 GPL-3.0（其餘多為 MIT 或 Apache-2.0），公司環境評估任何工具都該把 copyleft 授權標出來；hermes-ops-kit 不是「剛發布未受驗證」，而是上架約 2.5 個月仍 1★、0 fork，且最後推送有一半是機器人自動版號更新，判活躍度要扣掉這類提交；hermes-web-search-plus 的「本機免金鑰搜尋」需另外自行安裝一個 AGPL-3.0 的獨立元件，並非隨插件附帶。</p>
+  <p>本報告的評分與去留已依把關結論修正：youtube-skills、hermes-ops-kit、SkillClaw 三項由「試用」下修為「不採用」，agentskills.io 由「試用」上調為「現在就採用」。</p>
+</div>
+
+<h2>三、現在就採用</h2>
+
+<div class="card">
+  <h3><a href="https://agentskills.io">agentskills.io Skills Hub</a> <span class="pill">現在就採用</span></h3>
+  <div class="kv"><dl>
+    <dt>星數</dt><dd>非倉庫，無星數（文件站）</dd>
+    <dt>最後更新</dt><dd>持續維護中；非可版本追蹤的倉庫，無推送時間可查</dd>
+    <dt>它是什麼</dt><dd>Agent Skills 開放格式（SKILL.md）的規格文件站，不是技能市集，站上沒有可安裝清單。該格式由 Anthropic 原創後開放為公開標準。</dd>
+    <dt>裝法</dt><dd>無安裝動作。這是規格說明頁，實際技能仍到各自的 GitHub 倉庫安裝。</dd>
+    <dt>用在哪</dt><dd>決定技能包架構。站上的客戶端展示同時列出 Hermes Agent 與 Claude Code，且各自指向其官方技能文件，等於證實兩邊吃同一份 SKILL.md 規格。既有那批為另一套工具建立的共用技能連結，可據此併入 Hermes 側，不必分兩套維護。三隻 bot 都受惠——摘要、法規問答、行事曆共用同一份技能來源。</dd>
+    <dt>風險</dt><dd>無風險（純參考文件，不安裝、不連本機）。唯一注意：它只定義格式，不背書任何技能的品質，個別技能仍要各自審。</dd>
+    <dt>評分</dt><dd>3／10。分數低是因為它本身不提供功能；但「零成本、立即可用、直接回答架構問題」讓它成為本批唯一該現在做的事。</dd>
+  </dl></div>
+</div>
+
+<h2>四、試用觀察</h2>
+
+<div class="card-2">
+  <h3><a href="https://github.com/nesquena/hermes-webui">hermes-webui</a> <span class="pill pill-warn">試用</span></h3>
+  <div class="kv"><dl>
+    <dt>星數</dt><dd>17,534★（本批最高，約 215 位貢獻者，MIT）</dd>
+    <dt>最後更新</dt><dd>2026-08-20</dd>
+    <dt>它是什麼</dt><dd>Hermes Agent 的網頁與手機瀏覽器介面，與命令列功能對等（聊天、工作階段、檔案瀏覽）。</dd>
+    <dt>裝法</dt><dd>官方啟動腳本明文不支援原生 Windows（原文：Native Windows is not supported for this bootstrap yet. Use Linux, macOS, or WSL2.），須走 WSL2 或社群維護的原生 Windows 路徑。</dd>
+    <dt>用在哪</dt><dd>純介面殼，與三隻 bot 功能不重疊；補上「不透過通訊軟體群組，直接用手機或瀏覽器對話」的入口。</dd>
+    <dt>風險</dt><dd>預設綁定本機位址，但密碼驗證<strong>預設關閉</strong>（說明文件自述為 localhost 的零阻力設計）。一旦為手機存取改綁對外位址或開通道，等同把 Hermes 全部能力（含終端機與工作區，與命令列 1:1 對等）無密碼交出去。另有 680 個未結議題、一天內數個實驗版發布，屬高速滾動版本。</dd>
+    <dt>評分</dt><dd>6／10</dd>
+  </dl></div>
+</div>
+
+<div class="card-2">
+  <h3><a href="https://github.com/plasma-ai/wiki">plasma-wiki</a> <span class="pill pill-warn">試用</span></h3>
+  <div class="kv"><dl>
+    <dt>星數</dt><dd>未列（抽驗未取星數；授權 Apache-2.0）</dd>
+    <dt>最後更新</dt><dd>2026-08-18，但該筆為範本同步，最後一次實質開發是 2026-07-29</dd>
+    <dt>它是什麼</dt><dd>階層式 Markdown 知識庫命令列工具，決定性地生成索引與交叉連結，純 Git 版控、不用向量資料庫。</dd>
+    <dt>裝法</dt><dd>以 Python 套件安裝；另有其他工具的外掛市集版本。</dd>
+    <dt>用在哪</dt><dd>法規與工法唯讀知識庫的索引自動維護，可省下部分手動檢查工，對應法規問答 bot。</dd>
+    <dt>風險</dt><dd>本機工具、不連外網，風險低。但唯一貢獻者、41 筆 commit，屬單人維護；且說明文件的技能安裝管道<strong>只涵蓋另外兩套工具的外掛市集，完全沒有 Hermes 安裝路徑</strong>——要接到問答 bot 是 100% 自己寫。既有知識庫格式要對接它的索引慣例，整合成本非零。</dd>
+    <dt>評分</dt><dd>6／10</dd>
+  </dl></div>
+</div>
+
+<div class="card-2">
+  <h3><a href="https://github.com/robbyczgw-cla/hermes-web-search-plus">hermes-web-search-plus</a> <span class="pill pill-warn">試用</span></h3>
+  <div class="kv"><dl>
+    <dt>星數</dt><dd>382★（MIT）</dd>
+    <dt>最後更新</dt><dd>2026-08-17</dd>
+    <dt>它是什麼</dt><dd>多供應商網頁搜尋與清潔版頁面擷取的外掛，可取代內建搜尋。</dd>
+    <dt>裝法</dt><dd>以外掛安裝指令加上啟用參數即可；若要走本機免金鑰路線，須另外自行安裝一個 AGPL-3.0 的獨立執行檔並設定路徑——說明文件明講該元件不隨插件附帶、不轉散布。</dd>
+    <dt>用在哪</dt><dd>法規問答 bot 目前唯讀本地庫，若要補外部函釋與新聞可用；非急需。</dd>
+    <dt>風險</dt><dd>查詢字串會送第三方搜尋服務（除非走本機元件）。正面加分：維護者對供應商隱私條款揭露異常誠實，例如主動標示某家條款允許以客戶資料訓練、無固定刪除期限，並將其列為高風險、不納入自動路由——這種揭露品質在 21 項裡最好。</dd>
+    <dt>評分</dt><dd>6／10</dd>
+  </dl></div>
+</div>
+
+<h2>五、全部深讀總表</h2>
+<p class="note">分數為 0–10 綜合評分（以與如菓現況的適用度為主，非專案品質排名）。「活躍」欄已依把關結論修正，不採用最後推送時間的表面值。</p>
+
+<div class="tbl-wrap">
+<table>
+<thead>
+<tr>
+  <th>名稱</th><th class="num">星數</th><th>活躍</th><th>一句話</th><th>去留</th><th class="num">分數</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://agentskills.io">agentskills.io Skills Hub</a></td>
+  <td class="num">—</td><td>文件站，持續維護</td>
+  <td>SKILL.md 開放規格文件站，證實 Hermes 與 Claude 同規格</td>
+  <td class="nowrap tag-now">現在就採用</td><td class="num">3</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/nesquena/hermes-webui">hermes-webui</a></td>
+  <td class="num">17,534</td><td>活躍（高速滾動）</td>
+  <td>Hermes 的網頁與手機介面殼，與命令列功能對等</td>
+  <td class="nowrap tag-try">試用</td><td class="num">6</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/plasma-ai/wiki">plasma-wiki</a></td>
+  <td class="num">未列</td><td>活躍但單人；實質開發停在 7/29</td>
+  <td>階層式 Markdown 知識庫工具，自動生成索引與交叉連結</td>
+  <td class="nowrap tag-try">試用</td><td class="num">6</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/robbyczgw-cla/hermes-web-search-plus">hermes-web-search-plus</a></td>
+  <td class="num">382</td><td>活躍</td>
+  <td>多供應商網頁搜尋與頁面擷取外掛</td>
+  <td class="nowrap tag-try">試用</td><td class="num">6</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/ZeroPointRepo/youtube-skills">youtube-skills</a></td>
+  <td class="num">未列</td><td>活躍，但預設分支最後 commit 為 8/11</td>
+  <td>影片逐字稿與搜尋技能，繞開雲端 IP 封鎖</td>
+  <td class="nowrap tag-skip">不採用</td><td class="num">6</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/AMAP-ML/SkillClaw">SkillClaw</a></td>
+  <td class="num">2,462</td><td>活躍（8/17）</td>
+  <td>從對話紀錄自動進化技能庫的本機代理層</td>
+  <td class="nowrap tag-skip">不採用</td><td class="num">6</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/redoracle/hermes-ops-kit">hermes-ops-kit</a></td>
+  <td class="num">1</td><td>活躍但單人自推，2.5 個月 0 fork</td>
+  <td>維運與安全外掛：健康檢查、金鑰輪替、安全稽核</td>
+  <td class="nowrap tag-skip">不採用</td><td class="num">5</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/lingjiuu/hermes-dynamic-workflows">hermes-dynamic-workflows</a></td>
+  <td class="num">110</td><td>活躍（7/31）</td>
+  <td>沙盒腳本式動態工作流，最多千級子 agent 編排</td>
+  <td class="nowrap tag-skip">不採用</td><td class="num">3</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/outsourc-e/hermes-workspace">hermes-workspace</a></td>
+  <td class="num">6,467</td><td>活躍（8/08）</td>
+  <td>全功能網頁工作區與多 agent 調度看板</td>
+  <td class="nowrap tag-skip">不採用</td><td class="num">3</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/builderz-labs/mission-control">mission-control</a></td>
+  <td class="num">6,038</td><td>活躍（8/18），官方標示測試期</td>
+  <td>自架多 agent 控制面板：派發、審核、成本追蹤</td>
+  <td class="nowrap tag-skip">不採用</td><td class="num">3</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/moonlight-lupin/agent-skills/tree/main/research/deep-research">deep-research</a></td>
+  <td class="num">16</td><td>活躍（8/19）</td>
+  <td>自主迭代研究迴圈，產出附引用分級的報告</td>
+  <td class="nowrap tag-skip">不採用</td><td class="num">3</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/moonlight-lupin/agent-skills/tree/main/agent-ops/skill-maintainer">skill-maintainer</a></td>
+  <td class="num">16</td><td>活躍（8/19）</td>
+  <td>技能庫維護 meta 技能：追蹤上游漂移與同步</td>
+  <td class="nowrap tag-skip">不採用</td><td class="num">3</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/gregoryhorn/hermes-drive-index">hermes-drive-index</a></td>
+  <td class="num">2</td><td>活躍（6/27），社群驗證極少</td>
+  <td>本機雲端硬碟文件全文索引，供 agent 快查</td>
+  <td class="nowrap tag-skip">不採用</td><td class="num">3</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/witt3rd/oh-my-hermes">oh-my-hermes</a></td>
+  <td class="num">269</td><td>活躍（8/05）</td>
+  <td>多 agent 編排技能包：研究、訪談、規劃、驗證全流程</td>
+  <td class="nowrap tag-skip">不採用</td><td class="num">2</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/a5c-ai/babysitter">babysitter</a></td>
+  <td class="num">1,712</td><td>活躍（8/20）</td>
+  <td>寫程式 agent 的工作流監督層，支援清單未列 Hermes</td>
+  <td class="nowrap tag-skip">不採用</td><td class="num">2</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/Romanescu11/hermes-skill-factory">hermes-skill-factory</a></td>
+  <td class="num">526</td><td>停滯／疑似灌星：全域僅 1 個 commit</td>
+  <td>偵測重複流程自動生成技能檔的 meta 技能（無授權聲明）</td>
+  <td class="nowrap tag-skip">不採用</td><td class="num">2</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/Agent-Analytics/agent-analytics-hermes-plugin">agent-analytics-hermes-plugin</a></td>
+  <td class="num">27</td><td>活躍（5/23）</td>
+  <td>唯讀用量分析儀表板外掛，內建回傳使用情況</td>
+  <td class="nowrap tag-skip">不採用</td><td class="num">2</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/hookdeck/hermes-hookdeck">hermes-hookdeck</a></td>
+  <td class="num">0</td><td>活躍（8/13），尚無使用者驗證</td>
+  <td>第三方事件閘道接管觸發，做排隊、去重、簽章驗證</td>
+  <td class="nowrap tag-skip">不採用</td><td class="num">2</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/Lethe044/hermes-life-os">hermes-life-os</a></td>
+  <td class="num">174</td><td>活躍（8/17）</td>
+  <td>個人生活追蹤 OS：情緒、睡眠、飲食與定時晨報</td>
+  <td class="nowrap tag-skip">不採用</td><td class="num">1</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/mosesman831/PolyBrain">PolyBrain</a></td>
+  <td class="num">19</td><td>活躍（7/09），社群極小</td>
+  <td>多模型多 agent 編排，強制引用來源驗證（GPL-3.0）</td>
+  <td class="nowrap tag-skip">不採用</td><td class="num">1</td>
+</tr>
+<tr>
+  <td><a href="https://hermes-agent.nousresearch.com/docs/skills">Official Hermes Skills Hub</a></td>
+  <td class="num">—</td><td>未知：頁面功能尚未生效</td>
+  <td>官方技能發現網站，宣稱索引 88k+ 技能，實際顯示 0 筆</td>
+  <td class="nowrap tag-skip">不採用</td><td class="num">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2>六、可行性評估與建議</h2>
+
+<h3>現在就採用：agentskills.io</h3>
+<div class="card">
+  <p><strong>執行步驟（無需安裝，改為決策四步）</strong></p>
+  <ol>
+    <li>打開 agentskills.io，讀完規格頁與客戶端展示，確認 Hermes Agent 與 Claude Code 兩者都指向同一份 SKILL.md 規格。</li>
+    <li>盤點現有共用技能，標出「純指令集、無腳本」與「含腳本、綁特定工具名」兩類——前者可直接跨用，後者需改寫工具名。</li>
+    <li>從純指令集那類挑 1 個技能，複製到 Hermes 的技能目錄做跨用驗證。</li>
+    <li>驗證通過後，決定技能包採「單一共用來源」或「兩側各留一份」，並把結論寫進維護規範。</li>
+  </ol>
+  <p><strong>驗收指標</strong>：挑中的技能在 Hermes 側能被正確辨識並依指令執行，輸出與另一側一致，且不需要為它另寫轉換層。</p>
+  <p><strong>停損</strong>：若跨用驗證發現同一份 SKILL.md 在 Hermes 側無法直接吃（例如前置欄位或工具名不相容），停止「單一共用來源」的構想，改為兩側各維護一份，此事到此結束不再投入。本項總投入上限抓 1 小時。</p>
+</div>
+
+<h3>試用觀察：觀察指標</h3>
+<div class="card-2">
+  <p><strong>hermes-webui</strong>：以本機模式試用兩週。指標一，是否真的比通訊軟體群組好用（實際使用次數，低於每週 3 次即無價值）；指標二，密碼或單一登入設定是否一次就上得去；指標三，兩週內未結議題數是否下降、是否發出非實驗版本。三項有兩項不過就結案不裝。任何對外開放前，先設密碼或通行金鑰，這一步沒做完不得綁對外位址。</p>
+  <p><strong>plasma-wiki</strong>：以知識庫副本試跑。指標一，自動生成的索引與交叉連結正確率（抽 30 條連結，錯 3 條以上即不可用）；指標二，把現有格式對接到它的索引慣例所花工時（超過 4 小時即划不來）；指標三，是否在 9 月底前恢復實質開發或出現第二位貢獻者。</p>
+  <p><strong>hermes-web-search-plus</strong>：只接一家隱私條款可接受的供應商，只查公開法規與新聞，試用一個月。指標一，法規與函釋類查詢的正確命中率（低於七成即不如維持唯讀本地庫）；指標二，免費額度是否夠用、超額費用多少；指標三，是否出現任何非公開資訊被帶進查詢字串——此項一旦發生立即停用，不看其他指標。</p>
+</div>
+
+<h3>不採用項的共同理由（供日後回頭複查）</h3>
+<div class="card">
+  <ul>
+    <li><strong>功能過剩且重複</strong>：多 agent 編排、控制面板、研究引擎在既有工具鏈已有更成熟的版本；Hermes 側三隻 bot 的任務是定時摘要、唯讀問答、行事曆，用不上。</li>
+    <li><strong>資料出境</strong>：會把對話內容、事件內容或使用情況送到第三方的一律先擋——尤其是攔截全部對話再轉發的類型，工作群訊息含客戶個資、金額與工地照，不可經過未經審查的中間層。</li>
+    <li><strong>改寫現行設定</strong>：任何會自動改寫既有設定檔或模型通道的工具，在現行通道穩定可用的前提下都不划算。</li>
+    <li><strong>社群驗證不足或異常</strong>：星數 0 到 2 的新專案先觀察；星數高但 commit 史異常（單筆 commit、提交者非擁有者）視為警訊而非賣點。</li>
+    <li><strong>授權未明</strong>：無授權聲明者不用；copyleft 授權者需標註，避免日後誤併進自有工具。</li>
+    <li><strong>平台不合</strong>：說明文件未列 Hermes 支援、或安裝路徑以 macOS 與 Linux 為主而 Windows 只有手動路徑者，導入成本與故障面都要另計。</li>
+  </ul>
+</div>
+
+<footer>
+  <p>資料截止：2026-08-20。</p>
+  <p>來源：Hermes 生態 awesome 匯整清單（115 項候選）、各專案 GitHub 倉庫與說明文件、agentskills.io 與官方技能站頁面實地抓取，並以 GitHub 官方 API 對 14 個倉庫做抽驗（其中 10 個做到 commit 級與說明文件級深查）。</p>
+  <p>免責：星數與活躍度為抓取當下值，會隨時間變動。本報告的去留建議是針對如菓現況（Hermes 側三隻定位單純的 bot）的適用度判斷，不代表對專案品質的評價。所有安裝與授權資訊以各專案官方說明文件為準，實際導入前請再次核對。</p>
+</footer>
+
+</div>
+</body>
+</html>
